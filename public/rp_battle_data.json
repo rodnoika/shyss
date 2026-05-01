@@ -1,0 +1,303 @@
+{
+  "characters": [
+    {
+      "name": "Эндрю",
+      "hp": {
+        "current": 35,
+        "max": 35
+      },
+      "energy": {
+        "type": "none",
+        "current": 3,
+        "max": 3,
+        "note": "Аура"
+      },
+      "damage": {
+        "base": 2,
+        "total": 2
+      },
+      "titles": [
+        {
+          "name": "Командир",
+          "bonuses": {}
+        }
+      ],
+      "path": null,
+      "achievements": [
+        "Легионер (Посвященный)",
+        "Боевое Крещение",
+        "Ритуальный Охотник"
+      ],
+      "techniques": [
+        "Стандарт К",
+        "Воля Морозной Гориллы"
+      ],
+      "skills": [],
+      "active_effects": []
+    },
+    {
+      "name": "Арати",
+      "hp": {
+        "current": 30,
+        "max": 30
+      },
+      "energy": {
+        "type": "none",
+        "current": 0,
+        "max": 0
+      },
+      "damage": {
+        "base": 2,
+        "total": 2
+      },
+      "titles": [],
+      "path": null,
+      "achievements": [
+        "Охотник (Посвященный)"
+      ],
+      "techniques": [],
+      "skills": [],
+      "active_effects": []
+    },
+    {
+      "name": "Виктор",
+      "hp": {
+        "current": 15,
+        "max": 15
+      },
+      "energy": {
+        "type": "none",
+        "current": 0,
+        "max": 0
+      },
+      "damage": {
+        "base": 0,
+        "total": 0
+      },
+      "titles": [],
+      "path": null,
+      "achievements": [],
+      "techniques": [],
+      "skills": [],
+      "active_effects": [],
+      "body": {
+        "type": "Жирно-Худощавый",
+        "value": 50
+      }
+    },
+    {
+      "name": "Луи",
+      "hp": {
+        "current": 25,
+        "max": 25
+      },
+      "energy": {
+        "type": "none",
+        "current": 1,
+        "max": 1
+      },
+      "damage": {
+        "base": 2,
+        "weapon": 13,
+        "title_bonus": 2,
+        "total": 17
+      },
+      "titles": [
+        {
+          "name": "Оруженосец",
+          "bonuses": {
+            "hp": 5,
+            "damage": 2,
+            "energy": 1
+          }
+        }
+      ],
+      "path": null,
+      "achievements": [
+        "Боевое Крещение"
+      ],
+      "techniques": [
+        "Стандарт Д",
+        "Стандарт Р"
+      ],
+      "skills": [],
+      "active_effects": []
+    },
+    {
+      "name": "gay",
+      "hp": {
+        "current": 30,
+        "max": 30
+      },
+      "energy": {
+        "type": "none",
+        "current": 0,
+        "max": 0
+      },
+      "damage": {
+        "base": 2,
+        "total": 2
+      },
+      "titles": [],
+      "path": null,
+      "achievements": [],
+      "techniques": [
+        "Стандарт Р",
+        "Воля Морозной Гориллы",
+        "Первобытное Тело"
+      ],
+      "skills": [],
+      "active_effects": []
+    }
+  ],
+  "techniques": [
+    {
+      "name": "Хладная Сила",
+      "class": "Средний",
+      "peak": "Первоклассный",
+      "type": "Озверение",
+      "focus": [
+        "Сила",
+        "Телосложение"
+      ],
+      "sacred_beast": {
+        "name": "Морозная Горилла",
+        "class": "Король"
+      },
+      "skills": [
+        "Мощь Зимы",
+        "Разрушение",
+        "Морозная Закалка"
+      ],
+      "organizations": [
+        "Баронство Эль Ри Ган",
+        "Орден Алого Льда"
+      ],
+      "passives": [
+        {
+          "name": "Воля Морозной Гориллы",
+          "effects": {
+            "hp": 5,
+            "cold_resistance": 30
+          }
+        }
+      ],
+      "active_effects": [
+        "Холод"
+      ]
+    },
+    {
+      "name": "Первобытное Тело",
+      "class": "Второсортный",
+      "type": "Озверение (Уникальное)",
+      "focus": [
+        "Телосложение",
+        "Выносливость"
+      ],
+      "sacred_beast": {
+        "name": "Человек",
+        "class": "Без класса"
+      },
+      "skills": [
+        "Второе дыхание",
+        "Адаптивность",
+        "Воля"
+      ],
+      "organizations": [
+        "Храм Войны",
+        "Империи и Королевства Хаотичного запада"
+      ],
+      "passives": [
+        {
+          "name": "Непреклонная Воля",
+          "effects": {
+            "hp": 2,
+            "element_resistance": 10,
+            "aura": 3
+          }
+        }
+      ],
+      "active_effects": []
+    },
+    {
+      "name": "Техника Обманчивого Клинка",
+      "type": "Боевая техника",
+      "effects": {
+        "enemy_dodge": -20,
+        "hit": 5
+      },
+      "mechanics": {
+        "feint": {
+          "fake_roll_required": 40,
+          "real_roll_required": 30,
+          "description": "Один ложный ролл и второй настоящий, тайный от противника."
+        }
+      }
+    },
+    {
+      "name": "Призрачный Шаг",
+      "type": "Боевая техника",
+      "effects": {
+        "dodge_percent": 100,
+        "counter_hit_bonus": 10
+      },
+      "mechanics": {
+        "repeat_penalty": {
+          "name": "Психологическая Перегрузка",
+          "effects": {
+            "all_rolls": -40,
+            "damage": -3
+          }
+        }
+      }
+    },
+    {
+      "name": "Воля Морозной Гориллы",
+      "type": "Пассивно-Активная способность",
+      "effects": {
+        "hp": 5,
+        "cold_resistance": 30
+      },
+      "active_effects": [
+        "Холод"
+      ]
+    }
+  ],
+  "combat_stances": [
+    {
+      "name": "Стандарт К",
+      "description": "Стандарт Копья Империи Жанлир",
+      "bonuses": {
+        "damage": 3,
+        "hit": 5
+      },
+      "notes": "У Эндрю записано как +2 урона копья, +10 ролл копья."
+    },
+    {
+      "name": "Стандарт Д",
+      "description": "Стандарт быстрого клинка",
+      "bonuses": {
+        "hit": 15,
+        "defense": 5,
+        "dodge": 5
+      }
+    },
+    {
+      "name": "Стандарт С",
+      "description": "Сильный клинок",
+      "bonuses": {
+        "hit": 5,
+        "damage": 3
+      }
+    },
+    {
+      "name": "Стандарт Р",
+      "description": "Клинок строя",
+      "bonuses": {
+        "hit_per_ally": 5,
+        "defense_per_ally": 4
+      }
+    }
+  ],
+  "battle_log": []
+}
