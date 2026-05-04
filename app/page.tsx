@@ -1,4 +1,4 @@
-import { Swords } from "lucide-react"
+import { Shield, Swords } from "lucide-react"
 import Link from "next/link"
 
 export default function Page() {
@@ -35,6 +35,21 @@ export default function Page() {
             <h2 className="mt-2 font-medium">Skills Description</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               View techniques, combat stances, bonuses, mechanics, and effects.
+            </p>
+          </Link>
+
+          <Link
+            href="/equipment"
+            className="rounded-lg border border-border bg-card p-4 transition hover:bg-muted"
+          >
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <Shield className="size-3.5" />
+              Equipment
+            </div>
+            <h2 className="mt-2 font-medium">Equipment</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              View weapons, armor, and artifacts with their bonuses,
+              enchantments, and skills.
             </p>
           </Link>
 

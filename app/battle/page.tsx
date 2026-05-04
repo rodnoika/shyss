@@ -22,10 +22,6 @@ export default async function BattlePage() {
           </Button>
           <div>
             <h1 className="text-2xl font-semibold">Battle Simulator</h1>
-            <p className="text-sm text-muted-foreground">
-              Simulate attacks with skill buffs without saving damage to the
-              data file.
-            </p>
           </div>
         </div>
 

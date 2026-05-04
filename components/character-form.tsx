@@ -8,8 +8,15 @@ import type { FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import type { Character } from "@/lib/battle-data"
 
+type EquipmentOption = {
+  name: string
+  category: string
+  description: string
+}
+
 type CharacterFormProps = {
   techniqueOptions: string[]
+  equipmentOptions?: EquipmentOption[]
   initialCharacter?: Character
   endpoint?: string
   method?: "POST" | "PUT"
@@ -34,6 +41,7 @@ type FormState = {
   achievements: string
   skills: string
   activeEffects: string
+  equipment: string[]
   bodyType: string
   bodyValue: string
   techniques: string[]
@@ -55,6 +63,7 @@ const initialState: FormState = {
   achievements: "",
   skills: "",
   activeEffects: "",
+  equipment: [],
   bodyType: "",
   bodyValue: "0",
   techniques: [],
@@ -89,6 +98,7 @@ function characterToFormState(character?: Character): FormState {
     achievements: textList(character.achievements),
     skills: textList(character.skills),
     activeEffects: textList(character.active_effects),
+    equipment: character.equipment ?? [],
     bodyType: character.body?.type ?? "",
     bodyValue: String(character.body?.value ?? 0),
     techniques: character.techniques,
@@ -117,6 +127,7 @@ function labelClassName() {
 
 export function CharacterForm({
   techniqueOptions,
+  equipmentOptions = [],
   initialCharacter,
   endpoint = "/api/characters",
   method = "POST",
@@ -163,6 +174,15 @@ export function CharacterForm({
     }))
   }
 
+  function toggleEquipment(equipment: string) {
+    setForm((currentForm) => ({
+      ...currentForm,
+      equipment: currentForm.equipment.includes(equipment)
+        ? currentForm.equipment.filter((item) => item !== equipment)
+        : [...currentForm.equipment, equipment],
+    }))
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError("")
@@ -195,6 +215,7 @@ export function CharacterForm({
       techniques: form.techniques,
       skills: lines(form.skills),
       active_effects: lines(form.activeEffects),
+      equipment: form.equipment,
       body: {
         type: form.bodyType,
         value: numberValue(form.bodyValue),
@@ -385,6 +406,45 @@ export function CharacterForm({
             </label>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-4 rounded-lg border border-border bg-card p-4">
+        <div>
+          <h2 className="font-medium">Equipment</h2>
+          <p className="text-sm text-muted-foreground">
+            Select weapons, armor, artifacts, or other items assigned to this
+            character.
+          </p>
+        </div>
+
+        {equipmentOptions.length > 0 ? (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {equipmentOptions.map((equipment) => (
+              <label
+                key={equipment.name}
+                className="flex items-start gap-2 rounded-md border border-border p-3 text-sm"
+              >
+                <input
+                  type="checkbox"
+                  checked={form.equipment.includes(equipment.name)}
+                  onChange={() => toggleEquipment(equipment.name)}
+                  className="mt-0.5 h-4 w-4 accent-primary"
+                />
+                <span className="min-w-0">
+                  <span className="block font-medium">{equipment.name}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {equipment.category}
+                    {equipment.description ? ` - ${equipment.description}` : ""}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
+            No equipment records found.
+          </div>
+        )}
       </section>
 
       <section className="space-y-4 rounded-lg border border-border bg-card p-4">

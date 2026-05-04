@@ -16,6 +16,18 @@ export default async function NewCharacterPage() {
         .filter((name): name is string => typeof name === "string")
     )
   )
+  const equipmentOptions = battleData.equipment
+    .map((item) => ({
+      name: typeof item.name === "string" ? item.name : "",
+      category: typeof item.category === "string" ? item.category : "equipment",
+      description:
+        typeof item.type === "string"
+          ? item.type
+          : typeof item.description === "string"
+            ? item.description
+            : "",
+    }))
+    .filter((item) => item.name.length > 0)
 
   return (
     <main className="min-h-svh p-6">
@@ -35,7 +47,10 @@ export default async function NewCharacterPage() {
           </div>
         </div>
 
-        <CharacterForm techniqueOptions={techniqueOptions} />
+        <CharacterForm
+          techniqueOptions={techniqueOptions}
+          equipmentOptions={equipmentOptions}
+        />
       </div>
     </main>
   )

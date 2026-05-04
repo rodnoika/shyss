@@ -28,6 +28,7 @@ export type Character = {
   techniques: string[]
   skills: string[]
   active_effects: string[]
+  equipment?: string[]
   body?: {
     type: string
     value: number
@@ -38,6 +39,7 @@ export type BattleData = {
   characters: Character[]
   techniques: Record<string, unknown>[]
   combat_stances: Record<string, unknown>[]
+  equipment: Record<string, unknown>[]
   battle_log: Record<string, unknown>[]
 } & Record<string, unknown>
 
@@ -61,6 +63,7 @@ export async function readBattleData(): Promise<BattleData> {
     combat_stances: Array.isArray(data.combat_stances)
       ? data.combat_stances
       : [],
+    equipment: Array.isArray(data.equipment) ? data.equipment : [],
     battle_log: Array.isArray(data.battle_log) ? data.battle_log : [],
   }
 }

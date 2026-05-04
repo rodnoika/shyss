@@ -57,7 +57,8 @@
       ],
       "techniques": [],
       "skills": [],
-      "active_effects": []
+      "active_effects": [],
+      "equipment": []
     },
     {
       "name": "Виктор",
@@ -80,6 +81,7 @@
       "techniques": [],
       "skills": [],
       "active_effects": [],
+      "equipment": [],
       "body": {
         "type": "Жирно-Худощавый",
         "value": 50
@@ -98,9 +100,9 @@
       },
       "damage": {
         "base": 2,
+        "total": 17,
         "weapon": 13,
-        "title_bonus": 2,
-        "total": 17
+        "title_bonus": 2
       },
       "titles": [
         {
@@ -121,33 +123,12 @@
         "Стандарт Р"
       ],
       "skills": [],
-      "active_effects": []
-    },
-    {
-      "name": "gay",
-      "hp": {
-        "current": 30,
-        "max": 30
-      },
-      "energy": {
-        "type": "none",
-        "current": 0,
-        "max": 0
-      },
-      "damage": {
-        "base": 2,
-        "total": 2
-      },
-      "titles": [],
-      "path": null,
-      "achievements": [],
-      "techniques": [
-        "Стандарт Р",
-        "Воля Морозной Гориллы",
-        "Первобытное Тело"
-      ],
-      "skills": [],
-      "active_effects": []
+      "active_effects": [],
+      "equipment": [
+        "Страж Синевы",
+        "Объятие Ламии",
+        "Лазурное Достоинство"
+      ]
     }
   ],
   "techniques": [
@@ -297,6 +278,81 @@
         "hit_per_ally": 5,
         "defense_per_ally": 4
       }
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Страж Синевы",
+      "category": "weapon",
+      "type": "Одноручный клинок",
+      "attack": {
+        "bonus": 12,
+        "class": 3
+      },
+      "enchantments": [
+        "Малый контроль льда"
+      ],
+      "skills": [
+        {
+          "name": "Контроль льда",
+          "description": "Владелец может касанием обратить то, чего коснется клинок, в лед. Создается небольшой тонкий слой льда."
+        }
+      ],
+      "status": "borrowed"
+    },
+    {
+      "name": "Лазурное Достоинство",
+      "category": "armor",
+      "type": "Легкая броня (пластинчатая)",
+      "defense": {
+        "class": 3
+      },
+      "enchantments": [
+        {
+          "name": "Легкость",
+          "description": "Броня не ограничивает движение и уворот."
+        },
+        {
+          "name": "Малая скорость",
+          "effects": {
+            "mobility_rolls": 15
+          }
+        }
+      ],
+      "skills": [],
+      "durability": {
+        "current": 120,
+        "max": 120
+      },
+      "status": "borrowed"
+    },
+    {
+      "name": "Объятие Ламии",
+      "category": "artifact",
+      "type": "Артефакт",
+      "enchantments": [
+        {
+          "name": "Очаровательность",
+          "description": "Владелец всегда выглядит неотразимо. По желанию его может становиться труднее замечать. Эффект меняется поворотом значка на поясе."
+        }
+      ],
+      "abilities": [
+        "Маскировка",
+        "Озмеение"
+      ],
+      "origin": "Создана благословлением Демонического Бога",
+      "forms_or_effects": [
+        {
+          "name": "Озмеение",
+          "effects": [
+            "Очарование",
+            "Чешуя",
+            "Сокрытие"
+          ],
+          "notes": "Чешуя: максимальное HP считается как броня."
+        }
+      ],
+      "status": "borrowed"
     }
   ],
   "battle_log": []

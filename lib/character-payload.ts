@@ -90,6 +90,7 @@ export function characterFromPayload(payload: unknown): Character | null {
     techniques: asStringArray(payload.techniques),
     skills: asStringArray(payload.skills),
     active_effects: asStringArray(payload.active_effects),
+    equipment: asStringArray(payload.equipment),
   }
 
   const energyNote = asOptionalString(energy.note)
