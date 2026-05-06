@@ -60,6 +60,10 @@ function blobToken() {
   return process.env.BLOB_READ_WRITE_TOKEN
 }
 
+function isVercelRuntime() {
+  return Boolean(process.env.VERCEL)
+}
+
 function shouldUseBlob() {
   return Boolean(blobToken())
 }
@@ -146,6 +150,12 @@ export async function writeBattleData(data: BattleData) {
   if (shouldUseBlob()) {
     await writeToBlob(data)
     return
+  }
+
+  if (isVercelRuntime()) {
+    throw new Error(
+      "BLOB_READ_WRITE_TOKEN is not set. Connect a Vercel Blob store to this project and redeploy."
+    )
   }
 
   await writeToFile(data)
