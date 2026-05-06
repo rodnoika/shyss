@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 
+import { BattleNotes } from "@/components/battle-notes"
 import { BattleSimulator } from "@/components/battle-simulator"
 import { Button } from "@/components/ui/button"
 import { readBattleData } from "@/lib/battle-data"
@@ -24,6 +25,8 @@ export default async function BattlePage() {
             <h1 className="text-2xl font-semibold">Battle Simulator</h1>
           </div>
         </div>
+
+        <BattleNotes />
 
         <BattleSimulator
           characters={battleData.characters}

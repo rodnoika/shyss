@@ -3,18 +3,18 @@
     {
       "name": "Эндрю",
       "hp": {
-        "current": 35,
-        "max": 35
+        "current": 30,
+        "max": 55
       },
       "energy": {
         "type": "none",
         "current": 3,
-        "max": 3,
+        "max": 40,
         "note": "Аура"
       },
       "damage": {
-        "base": 2,
-        "total": 2
+        "base": 8,
+        "total": 8
       },
       "titles": [
         {
@@ -33,7 +33,8 @@
         "Воля Морозной Гориллы"
       ],
       "skills": [],
-      "active_effects": []
+      "active_effects": [],
+      "equipment": []
     },
     {
       "name": "Арати",
